@@ -12,9 +12,9 @@
 | --- | --- | --- | --- | --- | --- |
 | `font/` | ttf / otf / eot / woff / woff2 | 약 90MB | 폰트별 상이 | 2020년 초기 실험. 세리프·장식체 | `index_cd.html` |
 | `font360/` | woff2 (360개 조각) | 9.3MB | 400 | Google Fonts의 **Noto Sans KR**을 `unicode-range` 단위로 쪼갠 조각 | (페이지 없음) |
-| `font_v2/` | woff2 + woff + ttf/otf | 108MB | 300·400·500·700 | **웹 폰트 경량화(서브셋) 버전**. woff2 → woff → ttf 순 fallback | `index_web.html`, `index_bdo.html`, `index_bdo_cdn.html` |
+| `font_v2/` | woff2 + woff + ttf/otf | 108MB | 300·400·500·700 | **웹 폰트 경량화(서브셋) 버전**. woff2 → woff → ttf 순 fallback | `index_web.html`, `index_local.html`, `index_cdn.html` |
 | `font_v3/` | ttf / otf 만 | 98MB | 300·400·500·700 | **원본(풀 글리프) 데스크톱 폰트 버전**. 서브셋 없음 → 가장 무거움 | `index_ttf.html`, `index3.html` |
-| `font_cjk/` | woff2 + otf | 85MB | 400·500·700 | **Noto Sans CJK JP** (공식 noto-cjk `Sans2.004`). 일본어 이체자·기호까지 전부 포함 | `index_bdo.html` (CDN 버전: `index_bdo_cdn.html`) |
+| `font_cjk/` | woff2 + otf | 85MB | 400·500·700 | **Noto Sans CJK JP** (공식 noto-cjk `Sans2.004`). 일본어 이체자·기호까지 전부 포함 | `index_local.html` (CDN 버전: `index_cdn.html`) |
 
 ## 버전별 상세
 
@@ -35,8 +35,8 @@
 - RU / TR은 Regular만 있음 (`notosans_ru_regular`, `notosans_tr_regular`).
 - 페이지별 차이
   - `index_web.html`: Light 포함 4굵기, 전체 용량 합계 메모
-  - `index_bdo.html`: **직접 서빙 기준 최신**. Regular·Medium·Bold 3굵기, 흰 배경
-  - `index_bdo_cdn.html`: `index_bdo` + **KR만 Google Fonts CDN**(`Noto Sans KR 400;500;700`)으로 교체, 로컬 `customKR` 선언은 주석 처리
+  - `index_local.html`: **직접 서빙 기준 최신**. Regular·Medium·Bold 3굵기, 흰 배경
+  - `index_cdn.html`: `index_local` + **KR만 Google Fonts CDN**(`Noto Sans KR 400;500;700`)으로 교체, 로컬 `customKR` 선언은 주석 처리
 
 ### `font_v3/` — TTF/OTF 원본 버전
 - 서브셋하지 않은 원본 폰트. 웹 포맷(woff/woff2) 없음.
@@ -61,8 +61,8 @@
 
 - 일반 문장은 똑같이 보이지만, 이름·회사명에 쓰이는 이체자나 ①㈱ 같은 기호에서 Noto Sans JP는 글꼴이 섞여 보임.
 - 테스트 페이지
-  - `index_bdo.html`: `font_cjk/`를 직접 서빙 (`customJPCJK`)
-  - `index_bdo_cdn.html`: jsDelivr로 공식 저장소 otf 사용 (`cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/...`, 전송 시 압축되어 굵기당 약 11.5MB)
+  - `index_local.html`: `font_cjk/`를 직접 서빙 (`customJPCJK`)
+  - `index_cdn.html`: jsDelivr로 공식 저장소 otf 사용 (`cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/...`, 전송 시 압축되어 굵기당 약 11.5MB)
   - 두 페이지 모두 기존 JP 섹션 아래에 CJK JP 섹션과 이체자·기호 비교 문장이 있음
 
 ## 통합 이력 (파일 내용 기준)
@@ -74,15 +74,15 @@
 | `font/jslik.*` | `JSLikhit-Normal.*`의 예전 변환본 (otf는 동일), 참조 없음 | 없음 |
 | `font/adelon.*` | `Adelon-Regular.*` 이전 버전, 참조 없음 | 없음 |
 | `font/new_new_font_bold.ttf` | `new_bold.ttf`와 동일 | `index_cd.html`의 해당 `@font-face`가 `new_bold.ttf`를 참조 |
-| `index2.html`, `index4.html` | `index_bdo`와 폰트 구성이 같고 스타일만 다른 이전 버전 | 없음 |
+| `index2.html`, `index4.html` | `index_local`과 폰트 구성이 같고 스타일만 다른 이전 버전 | 없음 |
 
 ## 페이지 이름 변경
 
 | 현재 | 이전 |
 | --- | --- |
 | `index_cd.html` | `index.html` |
-| `index_bdo.html` | `index2-1.html` |
-| `index_bdo_cdn.html` | `index2-2.html` |
+| `index_local.html` | `index2-1.html` |
+| `index_cdn.html` | `index2-2.html` |
 
 - `index_cd.html`의 깨진 경로(Adelon, Spectral 대소문자, 없는 sourcehan eot 참조)는 수정 완료.
 - `font/notoserif_tc.woff`, `.woff2`, `.eot`는 1~2KB로 사실상 깨진 파일이라 참고만 할 것.
