@@ -10,9 +10,9 @@
 
 | 폴더 | 포맷 | 용량 | 굵기 | 특징 | 테스트 페이지 |
 | --- | --- | --- | --- | --- | --- |
-| `font/` | ttf / otf / eot / woff / woff2 | 약 90MB | 폰트별 상이 | 2020년 초기 실험. 세리프·장식체 | `index.html` |
+| `font/` | ttf / otf / eot / woff / woff2 | 약 90MB | 폰트별 상이 | 2020년 초기 실험. 세리프·장식체 | `index_cd.html` |
 | `font360/` | woff2 (360개 조각) | 9.3MB | 400 | Google Fonts의 **Noto Sans KR**을 `unicode-range` 단위로 쪼갠 조각 | (페이지 없음) |
-| `font_v2/` | woff2 + woff + ttf/otf | 108MB | 300·400·500·700 | **웹 폰트 경량화(서브셋) 버전**. woff2 → woff → ttf 순 fallback | `index_web.html`, `index2.html`, `index2-1.html`, `index2-2.html`, `index4.html` |
+| `font_v2/` | woff2 + woff + ttf/otf | 108MB | 300·400·500·700 | **웹 폰트 경량화(서브셋) 버전**. woff2 → woff → ttf 순 fallback | `index_web.html`, `index_bdo.html`, `index_bdo_cdn.html` |
 | `font_v3/` | ttf / otf 만 | 98MB | 300·400·500·700 | **원본(풀 글리프) 데스크톱 폰트 버전**. 서브셋 없음 → 가장 무거움 | `index_ttf.html`, `index3.html` |
 
 ## 버전별 상세
@@ -34,10 +34,8 @@
 - RU / TR은 Regular만 있음 (`notosans_ru_regular`, `notosans_tr_regular`).
 - 페이지별 차이
   - `index_web.html`: Light 포함 4굵기, 전체 용량 합계 메모
-  - `index2.html`: Regular·Medium·Bold 3굵기, 검정 배경
-  - `index2-1.html`: `index2`와 같은 구성, 흰 배경 + 색상 변경
-  - `index2-2.html`: `index2-1` + **KR만 Google Fonts CDN**(`Noto Sans KR 400;500;700`)으로 교체, 로컬 `customKR` 선언은 주석 처리
-  - `index4.html`: `index2`와 같은 구성 + "KR 각 1MB 짜리 woff2로 개선" 메모
+  - `index_bdo.html`: **직접 서빙 기준 최신**. Regular·Medium·Bold 3굵기, 흰 배경
+  - `index_bdo_cdn.html`: `index_bdo` + **KR만 Google Fonts CDN**(`Noto Sans KR 400;500;700`)으로 교체, 로컬 `customKR` 선언은 주석 처리
 
 ### `font_v3/` — TTF/OTF 원본 버전
 - 서브셋하지 않은 원본 폰트. 웹 포맷(woff/woff2) 없음.
@@ -50,18 +48,23 @@
 
 | 삭제한 것 | 이유 | 영향 |
 | --- | --- | --- |
-| `font_v5/` 전체 | `font_v2/`와 102개 파일 모두 바이트 단위로 동일 | `index4.html` 경로를 `font_v2`로 변경 |
+| `font_v5/` 전체 | `font_v2/`와 102개 파일 모두 바이트 단위로 동일 | (당시 `index4.html` 경로를 `font_v2`로 변경) |
 | `font_v4/` 전체 | 24개 파일 모두 `font_v2`·`font_v3`에 동일 파일 존재, 참조 페이지 없음 | 없음 |
 | `font/jslik.*` | `JSLikhit-Normal.*`의 예전 변환본 (otf는 동일), 참조 없음 | 없음 |
 | `font/adelon.*` | `Adelon-Regular.*` 이전 버전, 참조 없음 | 없음 |
-| `font/new_new_font_bold.ttf` | `new_bold.ttf`와 동일 | `index.html`의 해당 `@font-face`가 `new_bold.ttf`를 참조 |
+| `font/new_new_font_bold.ttf` | `new_bold.ttf`와 동일 | `index_cd.html`의 해당 `@font-face`가 `new_bold.ttf`를 참조 |
+| `index2.html`, `index4.html` | `index_bdo`와 폰트 구성이 같고 스타일만 다른 이전 버전 | 없음 |
 
-## 알려진 문제 (`index.html`, 통합 이전부터 있던 것)
+## 페이지 이름 변경
 
-- `font/Adelon-Regular.ttf` 참조 → 실제 파일명은 `AdelonRegular.ttf`
-- `font/spectral-medium.ttf` 참조 → 실제 파일명은 `Spectral-Medium.ttf` (Windows에선 되지만 대소문자 구분 서버에선 404)
-- `font/sourcehan_sc.eot`, `font/sourcehan_tc.eot` 참조 → 파일 없음
-- `font/notoserif_tc.woff`, `.woff2`, `.eot`는 1~2KB로 사실상 깨진 파일
+| 현재 | 이전 |
+| --- | --- |
+| `index_cd.html` | `index.html` |
+| `index_bdo.html` | `index2-1.html` |
+| `index_bdo_cdn.html` | `index2-2.html` |
+
+- `index_cd.html`의 깨진 경로(Adelon, Spectral 대소문자, 없는 sourcehan eot 참조)는 수정 완료.
+- `font/notoserif_tc.woff`, `.woff2`, `.eot`는 1~2KB로 사실상 깨진 파일이라 참고만 할 것.
 
 ## 용량 관련 메모 (페이지 본문에서 발췌)
 
