@@ -14,6 +14,7 @@
 | `font360/` | woff2 (360개 조각) | 9.3MB | 400 | Google Fonts의 **Noto Sans KR**을 `unicode-range` 단위로 쪼갠 조각 | (페이지 없음) |
 | `font_v2/` | woff2 + woff + ttf/otf | 108MB | 300·400·500·700 | **웹 폰트 경량화(서브셋) 버전**. woff2 → woff → ttf 순 fallback | `index_web.html`, `index_bdo.html`, `index_bdo_cdn.html` |
 | `font_v3/` | ttf / otf 만 | 98MB | 300·400·500·700 | **원본(풀 글리프) 데스크톱 폰트 버전**. 서브셋 없음 → 가장 무거움 | `index_ttf.html`, `index3.html` |
+| `font_cjk/` | woff2 + otf | 85MB | 400·500·700 | **Noto Sans CJK JP** (공식 noto-cjk `Sans2.004`). 일본어 이체자·기호까지 전부 포함 | `index_bdo.html` (CDN 버전: `index_bdo_cdn.html`) |
 
 ## 버전별 상세
 
@@ -43,6 +44,26 @@
 - 페이지 문구 기준 합계: 3굵기 약 71MB(`index_ttf.html`), 4굵기 약 95MB(`index3.html`)
   - `index3.html`은 `index_ttf.html`을 다시 스타일링한 버전 (배경색, 글자 크기 등)
 - 글리프 커버리지 비교용이며 실서비스용으로는 부적합.
+
+### `font_cjk/` — Noto Sans CJK JP (일본어용)
+- 출처: https://github.com/notofonts/noto-cjk `Sans2.004` 태그의 `Sans/OTF/Japanese/NotoSansCJKjp-{Regular,Medium,Bold}.otf`, woff2는 직접 변환.
+- 굵기 1개당: otf ≈ 16.5MB, woff2 ≈ 11.5MB (`font_v2`의 Noto Sans JP woff2 ≈ 1.7MB의 약 7배)
+- `font_v2`의 **Noto Sans JP**와 비교 (Regular 기준)
+
+  | | Noto Sans JP (`font_v2`) | Noto Sans CJK JP (`font_cjk`) |
+  | --- | --- | --- |
+  | 버전 | 1.004 | 2.004 |
+  | 지원 글자 수 | 6,992 | 44,810 |
+  | 髙 𠮷 瀨 鷗 𩸽 (인명 이체자) | 없음 → 시스템 폰트로 대체 | 있음 |
+  | ① ㈱ (기호) | 없음 | 있음 |
+  | 한글 / 간체자 | 없음 | 있음 |
+  | 일반 일본어 문장 | 동일한 글꼴 디자인 | 동일한 글꼴 디자인 |
+
+- 일반 문장은 똑같이 보이지만, 이름·회사명에 쓰이는 이체자나 ①㈱ 같은 기호에서 Noto Sans JP는 글꼴이 섞여 보임.
+- 테스트 페이지
+  - `index_bdo.html`: `font_cjk/`를 직접 서빙 (`customJPCJK`)
+  - `index_bdo_cdn.html`: jsDelivr로 공식 저장소 otf 사용 (`cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/...`, 전송 시 압축되어 굵기당 약 11.5MB)
+  - 두 페이지 모두 기존 JP 섹션 아래에 CJK JP 섹션과 이체자·기호 비교 문장이 있음
 
 ## 통합 이력 (파일 내용 기준)
 

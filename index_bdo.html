@@ -124,6 +124,31 @@
                 url('./font_v2/notosans_jp_bold.otf') format('opentype');
         }
 
+        /* 일본 - Noto Sans CJK JP (font_cjk 직접 서빙) */
+        @font-face {
+            font-family: 'customJPCJK';
+            font-weight: 400;
+            font-style: normal;
+            src: url('./font_cjk/notosans_cjk_jp_regular.woff2') format('woff2'),
+                url('./font_cjk/notosans_cjk_jp_regular.otf') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'customJPCJK';
+            font-weight: 500;
+            font-style: normal;
+            src: url('./font_cjk/notosans_cjk_jp_medium.woff2') format('woff2'),
+                url('./font_cjk/notosans_cjk_jp_medium.otf') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'customJPCJK';
+            font-weight: 700;
+            font-style: normal;
+            src: url('./font_cjk/notosans_cjk_jp_bold.woff2') format('woff2'),
+                url('./font_cjk/notosans_cjk_jp_bold.otf') format('opentype');
+        }
+
         /* 러시아 - medium, bold 없음 */
         @font-face {
             font-family: 'customRU';
@@ -328,6 +353,10 @@
 
         .customJP {
             font-family: 'roboto', 'customJP', sans-serif;
+        }
+
+        .customJPCJK {
+            font-family: 'roboto', 'customJPCJK', sans-serif;
         }
 
         .customRU {
@@ -1091,6 +1120,25 @@
             </p>
             <h1>BOLD JP</h1>
             <p class="customJP bold">報こは写本クょイ環予暑記アム論旬利みー割託ハラ被無ねょ1234567890はる条間ラソナ不議そみ円年ぐっそ京売げ玲善せさずラ義9議村事ねりぱふ。
+            </p>
+            <h1>이체자·기호 (Noto Sans JP에 없는 글자 포함)</h1>
+            <p class="customJP">髙橋さん・𠮷野家・森鷗外・瀨戸・𩸽・①②③・㈱サンプル
+            </p>
+        </div>
+
+        <!-- jp cjk -->
+        <div class="box">
+            <h1>REGULAR JP CJK(Noto Sans CJK JP)</h1>
+            <p class="customJPCJK">報こは写本クょイ環予暑記アム論旬利みー割託ハラ被無ねょ1234567890はる条間ラソナ不議そみ円年ぐっそ京売げ玲善せさずラ義9議村事ねりぱふ。
+            </p>
+            <h1>MEDIUM JP CJK</h1>
+            <p class="customJPCJK medium">報こは写本クょイ環予暑記アム論旬利みー割託ハラ被無ねょ1234567890はる条間ラソナ不議そみ円年ぐっそ京売げ玲善せさずラ義9議村事ねりぱふ。
+            </p>
+            <h1>BOLD JP CJK</h1>
+            <p class="customJPCJK bold">報こは写本クょイ環予暑記アム論旬利みー割託ハラ被無ねょ1234567890はる条間ラソナ不議そみ円年ぐっそ京売げ玲善せさずラ義9議村事ねりぱふ。
+            </p>
+            <h1>이체자·기호 (CJK JP는 모두 포함)</h1>
+            <p class="customJPCJK">髙橋さん・𠮷野家・森鷗外・瀨戸・𩸽・①②③・㈱サンプル
             </p>
         </div>
 
