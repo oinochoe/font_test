@@ -149,6 +149,28 @@
                 url('./font_cjk/notosans_cjk_jp_bold.otf') format('opentype');
         }
 
+        /* 일본 - Noto Sans CJK JP 일본어 서브셋 (font_cjk, CFF 외곽선·힌팅 유지) */
+        @font-face {
+            font-family: 'customJPSUB';
+            font-weight: 400;
+            font-style: normal;
+            src: url('./font_cjk/notosans_cjk_jp_sub_regular.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'customJPSUB';
+            font-weight: 500;
+            font-style: normal;
+            src: url('./font_cjk/notosans_cjk_jp_sub_medium.woff2') format('woff2');
+        }
+
+        @font-face {
+            font-family: 'customJPSUB';
+            font-weight: 700;
+            font-style: normal;
+            src: url('./font_cjk/notosans_cjk_jp_sub_bold.woff2') format('woff2');
+        }
+
         /* 일본 - Noto Sans JP 2.004 (font_v3 woff2) */
         @font-face {
             font-family: 'customJP2';
@@ -382,6 +404,10 @@
 
         .customJPCJK {
             font-family: 'roboto', 'customJPCJK', sans-serif;
+        }
+
+        .customJPSUB {
+            font-family: 'roboto', 'customJPSUB', sans-serif;
         }
 
         .customJP2 {
@@ -1147,7 +1173,7 @@
         </div>
 
         <!-- jp: Noto Sans JP 1.004 -->
-        <div class="box">
+        <div class="box" lang="ja">
             <h1>JP(일본어) · Noto Sans JP 1.004<span class="fsize">font_v2 woff2 · 현재 사용 중 · 6,992자</span></h1>
             <h2>REGULAR<span class="fsize">1.70MB</span></h2>
             <p class="customJP">日本国内のお客様へ。本サービスは2026年12月1日（火）よりリニューアルいたします。新しいマイページでは、ご注文履歴・配送状況・ポイント残高をひと目で確認できるようになりました。ご不明な点がございましたら、カスタマーサポート（受付時間 10:00〜18:00／土日祝を除く）までお気軽にお問い合わせください。</p>
@@ -1167,7 +1193,7 @@
         </div>
 
         <!-- jp: Noto Sans JP 2.004 -->
-        <div class="box">
+        <div class="box" lang="ja">
             <h1>JP · Noto Sans JP 2.004<span class="fsize">font_v3 woff2 · 16,732자 · 이체자·기호 포함</span></h1>
             <h2>REGULAR<span class="fsize">2.28MB</span></h2>
             <p class="customJP2">日本国内のお客様へ。本サービスは2026年12月1日（火）よりリニューアルいたします。新しいマイページでは、ご注文履歴・配送状況・ポイント残高をひと目で確認できるようになりました。ご不明な点がございましたら、カスタマーサポート（受付時間 10:00〜18:00／土日祝を除く）までお気軽にお問い合わせください。</p>
@@ -1187,7 +1213,7 @@
         </div>
 
         <!-- jp: Noto Sans CJK JP 2.004 -->
-        <div class="box">
+        <div class="box" lang="ja">
             <h1>JP · Noto Sans CJK JP 2.004<span class="fsize">font_cjk woff2 · 44,810자 · 한글·간체자까지 포함</span></h1>
             <h2>REGULAR<span class="fsize">11.44MB</span></h2>
             <p class="customJPCJK">日本国内のお客様へ。本サービスは2026年12月1日（火）よりリニューアルいたします。新しいマイページでは、ご注文履歴・配送状況・ポイント残高をひと目で確認できるようになりました。ご不明な点がございましたら、カスタマーサポート（受付時間 10:00〜18:00／土日祝を除く）までお気軽にお問い合わせください。</p>
@@ -1204,6 +1230,26 @@
             <p class="customJPCJK bold">春はあけぼの、やうやう白くなりゆく山ぎは。「ありがとうございます！」『またのご利用をお待ちしております。』【重要】お知らせ…？ ※価格はすべて税込表示です。￥1,980〜 ¥12,800 ／ 50%OFF ★☆♪ → ← ↑ ↓</p>
             <p class="customJPCJK bold">アイウエオ カキクケコ ガギグゲゴ パピプペポ ァィゥェォ ッャュョ ヴ ー ｱｲｳｴｵ ﾊﾟﾋﾟ ／ あいうえお がぎぐげご ぱぴぷぺぽ ぁぃぅぇぉ っゃゅょ ゐゑ 々 〆 ヶ ゝ ゞ</p>
             <p class="customJPCJK bold">担当：髙橋 一郎／𠮷田 花子／森 鷗外記念館／瀨戸内支店／𩸽定食／㈱サンプル商事 ①②③④⑤ ㊤㊥㊦ ㍉㌔㌢ 〒100-0001 東京都千代田区千代田1-1</p>
+        </div>
+
+        <!-- jp: Noto Sans CJK JP 일본어 서브셋 -->
+        <div class="box" lang="ja">
+            <h1>JP · Noto Sans CJK JP 서브셋<span class="fsize">font_cjk/notosans_cjk_jp_sub · 8,434자 · CJK 원본과 같은 외곽선·힌팅 (lang=ja 기준 픽셀 동일)</span></h1>
+            <h2>REGULAR<span class="fsize">1.58MB</span></h2>
+            <p class="customJPSUB">日本国内のお客様へ。本サービスは2026年12月1日（火）よりリニューアルいたします。新しいマイページでは、ご注文履歴・配送状況・ポイント残高をひと目で確認できるようになりました。ご不明な点がございましたら、カスタマーサポート（受付時間 10:00〜18:00／土日祝を除く）までお気軽にお問い合わせください。</p>
+            <p class="customJPSUB">春はあけぼの、やうやう白くなりゆく山ぎは。「ありがとうございます！」『またのご利用をお待ちしております。』【重要】お知らせ…？ ※価格はすべて税込表示です。￥1,980〜 ¥12,800 ／ 50%OFF ★☆♪ → ← ↑ ↓</p>
+            <p class="customJPSUB">アイウエオ カキクケコ ガギグゲゴ パピプペポ ァィゥェォ ッャュョ ヴ ー ｱｲｳｴｵ ﾊﾟﾋﾟ ／ あいうえお がぎぐげご ぱぴぷぺぽ ぁぃぅぇぉ っゃゅょ ゐゑ 々 〆 ヶ ゝ ゞ</p>
+            <p class="customJPSUB">担当：髙橋 一郎／𠮷田 花子／森 鷗外記念館／瀨戸内支店／𩸽定食／㈱サンプル商事 ①②③④⑤ ㊤㊥㊦ ㍉㌔㌢ 〒100-0001 東京都千代田区千代田1-1</p>
+            <h2>MEDIUM<span class="fsize">1.60MB</span></h2>
+            <p class="customJPSUB medium">日本国内のお客様へ。本サービスは2026年12月1日（火）よりリニューアルいたします。新しいマイページでは、ご注文履歴・配送状況・ポイント残高をひと目で確認できるようになりました。ご不明な点がございましたら、カスタマーサポート（受付時間 10:00〜18:00／土日祝を除く）までお気軽にお問い合わせください。</p>
+            <p class="customJPSUB medium">春はあけぼの、やうやう白くなりゆく山ぎは。「ありがとうございます！」『またのご利用をお待ちしております。』【重要】お知らせ…？ ※価格はすべて税込表示です。￥1,980〜 ¥12,800 ／ 50%OFF ★☆♪ → ← ↑ ↓</p>
+            <p class="customJPSUB medium">アイウエオ カキクケコ ガギグゲゴ パピプペポ ァィゥェォ ッャュョ ヴ ー ｱｲｳｴｵ ﾊﾟﾋﾟ ／ あいうえお がぎぐげご ぱぴぷぺぽ ぁぃぅぇぉ っゃゅょ ゐゑ 々 〆 ヶ ゝ ゞ</p>
+            <p class="customJPSUB medium">担当：髙橋 一郎／𠮷田 花子／森 鷗外記念館／瀨戸内支店／𩸽定食／㈱サンプル商事 ①②③④⑤ ㊤㊥㊦ ㍉㌔㌢ 〒100-0001 東京都千代田区千代田1-1</p>
+            <h2>BOLD<span class="fsize">1.64MB</span></h2>
+            <p class="customJPSUB bold">日本国内のお客様へ。本サービスは2026年12月1日（火）よりリニューアルいたします。新しいマイページでは、ご注文履歴・配送状況・ポイント残高をひと目で確認できるようになりました。ご不明な点がございましたら、カスタマーサポート（受付時間 10:00〜18:00／土日祝を除く）までお気軽にお問い合わせください。</p>
+            <p class="customJPSUB bold">春はあけぼの、やうやう白くなりゆく山ぎは。「ありがとうございます！」『またのご利用をお待ちしております。』【重要】お知らせ…？ ※価格はすべて税込表示です。￥1,980〜 ¥12,800 ／ 50%OFF ★☆♪ → ← ↑ ↓</p>
+            <p class="customJPSUB bold">アイウエオ カキクケコ ガギグゲゴ パピプペポ ァィゥェォ ッャュョ ヴ ー ｱｲｳｴｵ ﾊﾟﾋﾟ ／ あいうえお がぎぐげご ぱぴぷぺぽ ぁぃぅぇぉ っゃゅょ ゐゑ 々 〆 ヶ ゝ ゞ</p>
+            <p class="customJPSUB bold">担当：髙橋 一郎／𠮷田 花子／森 鷗外記念館／瀨戸内支店／𩸽定食／㈱サンプル商事 ①②③④⑤ ㊤㊥㊦ ㍉㌔㌢ 〒100-0001 東京都千代田区千代田1-1</p>
         </div>
 
         <!-- ru -->

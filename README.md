@@ -1,23 +1,23 @@
 # font_test
-
+ 1.58 / 1.60 / 1.64MB |
 다국어(KR / JP / CN / TW / AR / TH / LATIN·Cyrillic) 사이트에 쓸 웹 폰트를 **포맷·용량·서브셋 방식별로 비교**하기 위한 테스트 저장소.
-
+ 8,434 |
 - 기본 폰트: **Noto Sans** (언어별 분리) + **Roboto** (숫자/영문)
 - font-weight 기준: Light `300` / Regular `400` / Medium `500` / Bold `700`
 - 각 페이지의 `@font-face` 선언은 devtools에서 확인
-
+ 있음 |
 ## 버전 한눈에 보기
-
+ 있음 |
 | 폴더 | 포맷 | 용량 | 굵기 | 특징 | 테스트 페이지 |
 | --- | --- | --- | --- | --- | --- |
 | `font/` | ttf / otf / eot / woff / woff2 | 약 90MB | 폰트별 상이 | 2020년 초기 실험. 세리프·장식체 | `index_cd.html` |
 | `font360/` | woff2 (360개 조각) | 9.3MB | 400 | Google Fonts의 **Noto Sans KR**을 `unicode-range` 단위로 쪼갠 조각 | (페이지 없음) |
 | `font_v2/` | woff2 + woff + ttf/otf | 108MB | 300·400·500·700 | **웹 폰트 경량화(서브셋) 버전**. woff2 → woff → ttf 순 fallback | `index_web.html`, `index_local.html`, `index_cdn.html` |
 | `font_v3/` | ttf / otf (+ JP만 woff2) | 105MB | 300·400·500·700 | **원본(풀 글리프) 데스크톱 폰트 버전**. 서브셋 없음 → 가장 무거움. JP(2.004)는 woff2 변환본 추가 | `index_ttf.html`, `index3.html`, `index_local.html`(JP 2.004) |
-| `font_cjk/` | woff2 + otf | 85MB | 400·500·700 | **Noto Sans CJK JP** (공식 noto-cjk `Sans2.004`). 일본어 이체자·기호까지 전부 포함 | `index_local.html` (CDN 버전: `index_cdn.html`) |
-
+| `font_cjk/` | woff2 + otf | 90MB | 400·500·700 | **Noto Sans CJK JP** (공식 noto-cjk `Sans2.004`). 일본어 이체자·기호까지 전부 포함. **일본어 서브셋(`_sub`, 굵기당 ≈1.6MB) 추가** | `index_local.html` (CDN 버전: `index_cdn.html`) |
+ 전각 너비 |
 ## 버전별 상세
-
+ 없음 |
 ### `font/` — 초기 세리프/장식체 테스트 (2020)
 - 신문 스타일 레이아웃 테스트용. Noto Serif SC/TC, Source Han SC/TC, Spectral, Cormorant, Adelon, JSLikhit, tbm 등.
 - font squirrel로 eot / woff / woff2 변환.
@@ -48,21 +48,30 @@
 ### `font_cjk/` — Noto Sans CJK JP (일본어용)
 - 출처: https://github.com/notofonts/noto-cjk `Sans2.004` 태그의 `Sans/OTF/Japanese/NotoSansCJKjp-{Regular,Medium,Bold}.otf`, woff2는 직접 변환.
 - 굵기 1개당: otf ≈ 16.5MB, woff2 ≈ 11.5MB (`font_v2`의 Noto Sans JP woff2 ≈ 1.7MB의 약 7배)
+- **`notosans_cjk_jp_sub_{regular,medium,bold}.woff2`** — CJK JP 원본을 일본어 글자만 남기고 자른 버전 (1.58 / 1.60 / 1.64MB)
+  - 글자 범위 8,434자 (`jp_subset_unicodes.txt`): Noto Sans JP 1.004 글자 + Shift_JIS(Windows-31J, NEC·IBM 확장 포함) 전체 + 기호(①, ㈱, ㊤, ㍉, ★, →, 전각 영숫자 등) + 인명 이체자(髙 𠮷 鷗 瀨 𩸽 﨑 등)
+  - OpenType 기능은 `palt, vert, vrt2, vkna, halt, vhal, kern, ccmp, liga`만 유지. **`locl`은 제외** (한국어·중국어용 대체 글리프 약 1.5MB를 끌고 와서 `lang="ja"`에서는 쓰이지 않음)
+  - CFF 외곽선과 힌팅은 그대로 둠 → `lang="ja"`에서 원본 CJK JP와 **10~24px, 400·500·700 모두 픽셀 단위로 동일**
+  - 생성 명령: `pyftsubset NotoSansCJKjp-Regular.otf --unicodes-file=jp_subset_unicodes.txt --layout-features=palt,vert,vrt2,vkna,halt,vhal,kern,ccmp,liga --flavor=woff2`
 ## 일본어(JP) 폰트 비교
 
-| | Noto Sans JP 1.004 (`font_v2`) | Noto Sans JP 2.004 (`font_v3`) | Noto Sans CJK JP 2.004 (`font_cjk`) |
-| --- | --- | --- | --- |
-| woff2 용량 (Regular / Medium / Bold) | 1.70 / 1.72 / 1.77MB | 2.28 / 2.31 / 2.33MB | 11.44 / 11.72 / 12.14MB |
-| 지원 글자 수 | 6,992 | 16,732 | 44,810 |
-| 髙 𠮷 瀨 鷗 𩸽 (인명 이체자) | 없음 → 시스템 폰트로 대체 | 있음 | 있음 |
-| ① ㈱ ㊤ ㍉ (기호) | 없음 | 있음 | 있음 |
-| 「」『』 괄호 | 좁게 붙어 보임 | 전각 너비 | 전각 너비 |
-| 한글 / 간체자 | 없음 | 없음 | 있음 |
+| | Noto Sans JP 1.004 (`font_v2`) | Noto Sans JP 2.004 (`font_v3`) | Noto Sans CJK JP 2.004 (`font_cjk`) | CJK JP 서브셋 (`font_cjk/_sub`) |
+| --- | --- | --- | --- | --- |
+| woff2 용량 (Regular / Medium / Bold) | 1.70 / 1.72 / 1.77MB | 2.28 / 2.31 / 2.33MB | 11.44 / 11.72 / 12.14MB | **1.58 / 1.60 / 1.64MB** |
+| 지원 글자 수 | 6,992 | 16,732 | 44,810 | 8,434 |
+| 髙 𠮷 瀨 鷗 𩸽 (인명 이체자) | 없음 → 시스템 폰트로 대체 | 있음 | 있음 | 있음 |
+| ① ㈱ ㊤ ㍉ (기호) | 없음 | 있음 | 있음 | 있음 |
+| ★ ☆ → ※ ≠ ∞ (Shift_JIS 기호) | 없음 | 있음 | 있음 | 있음 |
+| 「」『』 괄호 | 좁게 붙어 보임 | 전각 너비 | 전각 너비 | 전각 너비 |
+| 한글 / 간체자 | 없음 | 없음 | 있음 | 없음 |
+| 외곽선 | CFF | **TrueType** (glyf·힌팅) | CFF | CFF (원본 그대로) |
+| 작은 글자·굵은 글자 렌더링 | CJK와 다름 (1.x 디자인) | **CJK와 다름** (TrueType 힌팅) | 기준 | **CJK와 픽셀 동일** |
 
-- 일본어 페이지 기준으로는 **2.004가 CJK JP와 결과가 같고 용량은 약 1/5**. CJK JP에만 있는 약 28,000자는 대부분 한글·중국어 한자.
+- 2.004는 글자 범위는 CJK와 같지만 **외곽선이 TrueType이라 12~16px·Bold에서 글자 밀도(획 두께·간격) 표현이 CJK와 다름**. 큰 글자에서만 비슷함.
+- **CJK JP 서브셋이 CJK와 똑같이 보이면서 1.004보다도 작음** → 일본어 실서비스 교체 후보. CJK JP에만 있는 나머지 글자는 대부분 한글·중국어 한자.
 - 1.004 → 2.004 차이는 굵기당 약 +0.6MB.
 - 테스트 페이지
-  - `index_local.html`: 세 폰트를 직접 서빙하며 나란히 비교 (`customJP` / `customJP2` / `customJPCJK`). 긴 안내문·괄호·가나·인명 이체자·기호 문장으로 테스트, 제목 옆에 굵기별 용량 표시
+  - `index_local.html`: 네 폰트를 직접 서빙하며 나란히 비교 (`customJP` / `customJP2` / `customJPCJK` / `customJPSUB`, 박스마다 `lang="ja"`). 긴 안내문·괄호·가나·인명 이체자·기호 문장으로 테스트, 제목 옆에 굵기별 용량 표시
   - `index_cdn.html`: CJK JP를 jsDelivr로 공식 저장소 otf 사용 (`cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/...`, 전송 시 압축되어 굵기당 약 11.5MB)
 
 ## 통합 이력 (파일 내용 기준)
