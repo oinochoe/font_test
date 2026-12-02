@@ -171,6 +171,16 @@
             src: url('./font_cjk/notosans_cjk_jp_sub_bold.woff2') format('woff2');
         }
 
+        /* 일본 - 실서비스 static.pearlcdn.com font.css 의 customJP (1.004, Regular 1굵기만 선언) */
+        @font-face {
+            font-family: 'customJPSTATIC';
+            font-weight: normal;
+            font-style: normal;
+            src: url('https://static.pearlcdn.com/asset/static/global/font/web/notosans_regular_jp.woff2') format('woff2'),
+                url('https://static.pearlcdn.com/asset/static/global/font/web/notosans_regular_jp.woff') format('woff'),
+                url('https://static.pearlcdn.com/asset/static/global/font/web/notosans_regular_jp.otf') format('opentype');
+        }
+
         /* 일본 - Noto Sans JP 2.004 (font_v3 woff2) */
         @font-face {
             font-family: 'customJP2';
@@ -408,6 +418,10 @@
 
         .customJPSUB {
             font-family: 'roboto', 'customJPSUB', sans-serif;
+        }
+
+        .customJPSTATIC {
+            font-family: 'roboto', 'customJPSTATIC', sans-serif;
         }
 
         .customJP2 {
@@ -1190,6 +1204,26 @@
             <p class="customJP bold">春はあけぼの、やうやう白くなりゆく山ぎは。「ありがとうございます！」『またのご利用をお待ちしております。』【重要】お知らせ…？ ※価格はすべて税込表示です。￥1,980〜 ¥12,800 ／ 50%OFF ★☆♪ → ← ↑ ↓</p>
             <p class="customJP bold">アイウエオ カキクケコ ガギグゲゴ パピプペポ ァィゥェォ ッャュョ ヴ ー ｱｲｳｴｵ ﾊﾟﾋﾟ ／ あいうえお がぎぐげご ぱぴぷぺぽ ぁぃぅぇぉ っゃゅょ ゐゑ 々 〆 ヶ ゝ ゞ</p>
             <p class="customJP bold">担当：髙橋 一郎／𠮷田 花子／森 鷗外記念館／瀨戸内支店／𩸽定食／㈱サンプル商事 ①②③④⑤ ㊤㊥㊦ ㍉㌔㌢ 〒100-0001 東京都千代田区千代田1-1</p>
+        </div>
+
+        <!-- jp: 실서비스 static font.css customJP -->
+        <div class="box" lang="ja">
+            <h1>JP · 실서비스 static font.css<span class="fsize">static.pearlcdn.com notosans_regular_jp · Noto Sans JP 1.004 · 6,856자 · Regular만 선언 (Medium/Bold는 가짜 굵게)</span></h1>
+            <h2>REGULAR<span class="fsize">1.56MB</span></h2>
+            <p class="customJPSTATIC">日本国内のお客様へ。本サービスは2026年12月1日（火）よりリニューアルいたします。新しいマイページでは、ご注文履歴・配送状況・ポイント残高をひと目で確認できるようになりました。ご不明な点がございましたら、カスタマーサポート（受付時間 10:00〜18:00／土日祝を除く）までお気軽にお問い合わせください。</p>
+            <p class="customJPSTATIC">春はあけぼの、やうやう白くなりゆく山ぎは。「ありがとうございます！」『またのご利用をお待ちしております。』【重要】お知らせ…？ ※価格はすべて税込表示です。￥1,980〜 ¥12,800 ／ 50%OFF ★☆♪ → ← ↑ ↓</p>
+            <p class="customJPSTATIC">アイウエオ カキクケコ ガギグゲゴ パピプペポ ァィゥェォ ッャュョ ヴ ー ｱｲｳｴｵ ﾊﾟﾋﾟ ／ あいうえお がぎぐげご ぱぴぷぺぽ ぁぃぅぇぉ っゃゅょ ゐゑ 々 〆 ヶ ゝ ゞ</p>
+            <p class="customJPSTATIC">担当：髙橋 一郎／𠮷田 花子／森 鷗外記念館／瀨戸内支店／𩸽定食／㈱サンプル商事 ①②③④⑤ ㊤㊥㊦ ㍉㌔㌢ 〒100-0001 東京都千代田区千代田1-1</p>
+            <h2>MEDIUM<span class="fsize">Regular 파일로 합성</span></h2>
+            <p class="customJPSTATIC medium">日本国内のお客様へ。本サービスは2026年12月1日（火）よりリニューアルいたします。新しいマイページでは、ご注文履歴・配送状況・ポイント残高をひと目で確認できるようになりました。ご不明な点がございましたら、カスタマーサポート（受付時間 10:00〜18:00／土日祝を除く）までお気軽にお問い合わせください。</p>
+            <p class="customJPSTATIC medium">春はあけぼの、やうやう白くなりゆく山ぎは。「ありがとうございます！」『またのご利用をお待ちしております。』【重要】お知らせ…？ ※価格はすべて税込表示です。￥1,980〜 ¥12,800 ／ 50%OFF ★☆♪ → ← ↑ ↓</p>
+            <p class="customJPSTATIC medium">アイウエオ カキクケコ ガギグゲゴ パピプペポ ァィゥェォ ッャュョ ヴ ー ｱｲｳｴｵ ﾊﾟﾋﾟ ／ あいうえお がぎぐげご ぱぴぷぺぽ ぁぃぅぇぉ っゃゅょ ゐゑ 々 〆 ヶ ゝ ゞ</p>
+            <p class="customJPSTATIC medium">担当：髙橋 一郎／𠮷田 花子／森 鷗外記念館／瀨戸内支店／𩸽定食／㈱サンプル商事 ①②③④⑤ ㊤㊥㊦ ㍉㌔㌢ 〒100-0001 東京都千代田区千代田1-1</p>
+            <h2>BOLD<span class="fsize">Regular 파일로 합성</span></h2>
+            <p class="customJPSTATIC bold">日本国内のお客様へ。本サービスは2026年12月1日（火）よりリニューアルいたします。新しいマイページでは、ご注文履歴・配送状況・ポイント残高をひと目で確認できるようになりました。ご不明な点がございましたら、カスタマーサポート（受付時間 10:00〜18:00／土日祝を除く）までお気軽にお問い合わせください。</p>
+            <p class="customJPSTATIC bold">春はあけぼの、やうやう白くなりゆく山ぎは。「ありがとうございます！」『またのご利用をお待ちしております。』【重要】お知らせ…？ ※価格はすべて税込表示です。￥1,980〜 ¥12,800 ／ 50%OFF ★☆♪ → ← ↑ ↓</p>
+            <p class="customJPSTATIC bold">アイウエオ カキクケコ ガギグゲゴ パピプペポ ァィゥェォ ッャュョ ヴ ー ｱｲｳｴｵ ﾊﾟﾋﾟ ／ あいうえお がぎぐげご ぱぴぷぺぽ ぁぃぅぇぉ っゃゅょ ゐゑ 々 〆 ヶ ゝ ゞ</p>
+            <p class="customJPSTATIC bold">担当：髙橋 一郎／𠮷田 花子／森 鷗外記念館／瀨戸内支店／𩸽定食／㈱サンプル商事 ①②③④⑤ ㊤㊥㊦ ㍉㌔㌢ 〒100-0001 東京都千代田区千代田1-1</p>
         </div>
 
         <!-- jp: Noto Sans JP 2.004 -->

@@ -67,11 +67,15 @@
 | 외곽선 | CFF | **TrueType** (glyf·힌팅) | CFF | CFF (원본 그대로) |
 | 작은 글자·굵은 글자 렌더링 | CJK와 다름 (1.x 디자인) | **CJK와 다름** (TrueType 힌팅) | 기준 | **CJK와 픽셀 동일** |
 
+- **실서비스 static font.css의 `customJP`** (`static.pearlcdn.com/asset/static/global/font/web/notosans_regular_jp.woff2`, 1.56MB)
+  - `font_v2`와 같은 1.004지만 6,856자로 더 적음. 반각 가타카나(ｱ ｢ ｣), 전각 ～ － ＂, 﨑 塚 같은 호환 한자, ㇰ 같은 작은 가나가 빠져 있음
+  - **Regular 1굵기만 선언** → Medium·Bold는 브라우저가 가짜 굵게(faux bold)로 그림
+  - `index_local.html`에서 CDN 주소를 그대로 불러와 비교 (파일은 저장소에 넣지 않음)
 - 2.004는 글자 범위는 CJK와 같지만 **외곽선이 TrueType이라 12~16px·Bold에서 글자 밀도(획 두께·간격) 표현이 CJK와 다름**. 큰 글자에서만 비슷함.
 - **CJK JP 서브셋이 CJK와 똑같이 보이면서 1.004보다도 작음** → 일본어 실서비스 교체 후보. CJK JP에만 있는 나머지 글자는 대부분 한글·중국어 한자.
 - 1.004 → 2.004 차이는 굵기당 약 +0.6MB.
 - 테스트 페이지
-  - `index_local.html`: 네 폰트를 직접 서빙하며 나란히 비교 (`customJP` / `customJP2` / `customJPCJK` / `customJPSUB`, 박스마다 `lang="ja"`). 긴 안내문·괄호·가나·인명 이체자·기호 문장으로 테스트, 제목 옆에 굵기별 용량 표시
+  - `index_local.html`: 다섯 폰트를 나란히 비교 (`customJP` / `customJPSTATIC`(실서비스 CDN) / `customJP2` / `customJPCJK` / `customJPSUB`, 박스마다 `lang="ja"`). 긴 안내문·괄호·가나·인명 이체자·기호 문장으로 테스트, 제목 옆에 굵기별 용량 표시
   - `index_cdn.html`: CJK JP를 jsDelivr로 공식 저장소 otf 사용 (`cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/...`, 전송 시 압축되어 굵기당 약 11.5MB)
 
 ## 통합 이력 (파일 내용 기준)
